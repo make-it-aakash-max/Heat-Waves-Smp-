@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>HEAT WAVES SMP | Minecraft Server</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="site-intro" id="siteIntro" aria-hidden="true">
+    <div class="intro-mark">🔥</div>
+    <p>HEAT WAVES <span>SMP</span></p>
+  </div>
+  <canvas id="particles"></canvas>
+  <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <a href="#home" class="logo">🔥 HEAT WAVES <span>SMP</span></a>
+    <div class="header-player-count" id="headerPlayerCount" aria-label="Minecraft player count" aria-live="polite">
+      <span class="header-player-dot" id="headerPlayerDot" aria-hidden="true"></span>
+      <span class="header-player-label">🫂 <span id="headerPlayerNumber">--</span> Players Online</span>
+    </div>
+
+    <nav>
+      <a href="#join">🔗 Join</a>
+      <a href="#home">🏠 Home</a>
+      <a href="#status">👥 Player Count</a>
+      <a href="#players">🌍 About</a>
+      <a href="#staff">🛡️ Staff</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="header-icon" id="mouseGlowToggle" type="button" aria-label="Toggle mouse glow" aria-pressed="true" title="Toggle mouse glow">
+        ✦
+      </button>
+      <div class="animation-menu">
+        <button class="header-icon" id="animationToggle" type="button" aria-label="Open random animations" aria-expanded="false" aria-controls="animationControls" title="Random animations">
+          ✨
+        </button>
+        <div class="animation-controls" id="animationControls" role="group" aria-label="Random animation effects" hidden>
+          <span>RANDOM EFFECTS</span>
+          <button type="button" data-effect="1" aria-label="Play random effect: flame">🔥</button>
+          <button type="button" data-effect="2" aria-label="Play random effect: wave">🌊</button>
+          <button type="button" data-effect="3" aria-label="Play random effect: lightning">⚡</button>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme"><span class="theme-toggle-icon">☀️</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="tag">✦ JAVA + BEDROCK EDITION ✦</div>
+
+        <h1>
+          WELCOME TO<br>
+          <span>HEAT WAVES</span><br>
+          SMP
+        </h1>
+
+        <p class="hero-description">
+          Build your empire. Explore new worlds.
+          Create your own adventure.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#join" class="btn primary">JOIN SERVER ↗</a>
+          <a href="https://discord.gg/7afUhq4uuV"
+             target="_blank" rel="noopener" class="btn secondary">
+            DISCORD
+          </a>
+        </div>
+
+        <div class="edition">SURVIVE • BUILD • CONQUER</div>
+      </div>
+    </section>
+
+    <section class="section" id="status">
+      <div class="section-heading">
+        <span>01 / SERVER</span>
+        <h2>SERVER STATUS</h2>
+        <p>Check the current server connection.</p>
+      </div>
+
+      <div class="card status-card">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span id="serverStatus" aria-live="polite">Checking server status...</span>
+        </div>
+
+        <div class="stats">
+          <div>
+            <h3 id="totalOnline">--</h3>
+            <p>👥 Player Count</p>
+          </div>
+        </div>
+
+        <div class="clocks" aria-label="Current time">
+          <div>
+            <h3 id="indiaTime">--:-- --</h3>
+            <p>India local time (IST)</p>
+          </div>
+          <div>
+            <h3 id="localTime">--:-- --</h3>
+            <p>Your local time <span id="localTimeZone"></span></p>
+          </div>
+        </div>
+
+        <div class="player-list" aria-live="polite">
+          <div class="player-list-header">
+            <h3>🎮 Online Player Names</h3>
+            <button class="refresh-btn" id="refreshStatus" type="button">↻ Refresh</button>
+          </div>
+          <p class="last-refresh">Last refreshed: <time id="lastRefresh">Not yet</time></p>
+          <div id="playerNames" class="player-list-items">Player names appear here when available.</div>
+          <div class="player-pagination" id="playerPagination">
+            <button class="refresh-btn" id="previousPlayers" type="button">‹ Previous</button>
+            <span id="playerPageInfo" aria-live="polite"></span>
+            <button class="refresh-btn" id="nextPlayers" type="button">Next ›</button>
+          </div>
+        </div>
+
+        <p class="note">
+          Server status refreshes automatically every minute.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="players">
+      <div class="section-heading">
+        <span>02 / COMMUNITY</span>
+        <h2>ABOUT OUR SMP</h2>
+        <p>A world where every player creates a story.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card feature-card">
+          <div class="feature-icon">⚔️</div>
+          <h3>Survival</h3>
+          <p>Explore, survive and build your own kingdom.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Crossplay</h3>
+          <p>Play together with Java and Bedrock players.</p>
+        </div>
+
+        <div class="card feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>Community</h3>
+          <p>Meet friends, participate in events and have fun.</p>
+        </div>
+      </div>
+
+      <div class="staff-heading" id="staff">
+        <span>MEET THE TEAM</span>
+        <h3>HEAT WAVES SMP STAFF</h3>
+      </div>
+      <div class="staff-grid">
+        <article class="card staff-card">
+          <img src="https://mc-heads.net/avatar/blastgamarz/80" alt="Blast Gamarz Minecraft skin" loading="lazy">
+          <div><span>OWNER</span><h3>Blast Gamarz</h3></div>
+        </article>
+        <article class="card staff-card">
+          <img src="https://mc-heads.net/avatar/beastgamarz/80" alt="Beast Gamarz Minecraft skin" loading="lazy">
+          <div><span>CO-OWNER</span><h3>Beast Gamarz</h3></div>
+        </article>
+        <article class="card staff-card">
+          <img src="https://mc-heads.net/avatar/kesavarg/80" alt="Kesavarg Minecraft skin" loading="lazy">
+          <div><span>MANAGER</span><h3>Kesavarg</h3></div>
+        </article>
+        <article class="card staff-card">
+          <img src="https://mc-heads.net/avatar/nobbyplayzzz/80" alt="Nobbyplayzzz Minecraft skin" loading="lazy">
+          <div><span>DEVELOPER</span><h3>Nobbyplayzzz</h3></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="join">
+      <div class="section-heading">
+        <span>03 / CONNECT</span>
+        <h2>JOIN THE ADVENTURE</h2>
+        <p>Choose your Minecraft edition and connect.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card join-card">
+          <h3>☕ JAVA EDITION</h3>
+          <p>Server Address</p>
+          <code>in-1.areexcloud.site:25590</code>
+          <button class="btn primary copy-btn"
+            data-copy="in-1.areexcloud.site:25590">
+            COPY JAVA IP
+          </button>
+        </div>
+
+        <div class="card join-card">
+          <h3>📱 BEDROCK EDITION</h3>
+          <p>Server Address</p>
+          <code>peacefulmint.wdn.gg</code>
+          <p>Port: <strong>443</strong></p>
+          <button class="btn primary copy-btn"
+            data-copy="peacefulmint.wdn.gg">
+            COPY BEDROCK IP
+          </button>
+        </div>
+      </div>
+
+      <a href="https://discord.gg/7afUhq4uuV"
+         target="_blank" rel="noopener"
+         class="btn discord-btn">
+        JOIN OUR DISCORD COMMUNITY ↗
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <h3>🔥 HEAT WAVES SMP</h3>
+    <p>Java + Bedrock Minecraft Community</p>
+    <p class="copyright">© 2026 HEAT WAVES SMP. All rights reserved.</p>
+  </footer>
+
+  <div id="toast" class="toast">Copied successfully!</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
